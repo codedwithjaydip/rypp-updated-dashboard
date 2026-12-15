@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState, useRef, useEffect } from "react";
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useState, useRef, useEffect } from "react"
 import {
   ArrowRight,
   ChevronDown,
@@ -16,22 +16,22 @@ import {
   Loader2,
   Search,
   Check,
-} from "lucide-react";
-import { navLinks } from "../_lib/data";
-import { Logo } from "./Logo";
-import { useAuth } from "../_context/AuthContext";
-import { useLocation } from "../_context/LocationContext";
+} from "lucide-react"
+import { navLinks } from "../_lib/data"
+import { Logo } from "./Logo"
+import { useAuth } from "../_context/AuthContext"
+import { useLocation } from "../_context/LocationContext"
 
 export function Header() {
-  const [open, setOpen] = useState(false);
-  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [locationDropdownOpen, setLocationDropdownOpen] = useState(false);
-  const [citySearch, setCitySearch] = useState("");
-  const pathname = usePathname();
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const locationRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false)
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false)
+  const [locationDropdownOpen, setLocationDropdownOpen] = useState(false)
+  const [citySearch, setCitySearch] = useState("")
+  const pathname = usePathname()
+  const dropdownRef = useRef<HTMLDivElement>(null)
+  const locationRef = useRef<HTMLDivElement>(null)
 
-  const { user, isAuthenticated, logout, openAuthModal } = useAuth();
+  const { user, isAuthenticated, logout, openAuthModal } = useAuth()
   const {
     city,
     stateName,
@@ -39,35 +39,41 @@ export function Header() {
     detectLocation,
     setCity,
     availableCities,
-  } = useLocation();
+  } = useLocation()
 
   // Close dropdowns on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setUserDropdownOpen(false);
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setUserDropdownOpen(false)
       }
-      if (locationRef.current && !locationRef.current.contains(event.target as Node)) {
-        setLocationDropdownOpen(false);
+      if (
+        locationRef.current &&
+        !locationRef.current.contains(event.target as Node)
+      ) {
+        setLocationDropdownOpen(false)
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [])
 
   const filteredCities = availableCities.filter((c) =>
-    c.toLowerCase().includes(citySearch.toLowerCase().trim())
-  );
+    c.toLowerCase().includes(citySearch.toLowerCase().trim()),
+  )
 
   async function handleAutoDetect() {
-    await detectLocation();
-    setLocationDropdownOpen(false);
+    await detectLocation()
+    setLocationDropdownOpen(false)
   }
 
   function handleSelectCity(selected: string) {
-    setCity(selected);
-    setLocationDropdownOpen(false);
-    setCitySearch("");
+    setCity(selected)
+    setLocationDropdownOpen(false)
+    setCitySearch("")
   }
 
   return (
@@ -79,7 +85,7 @@ export function Header() {
           {navLinks.map((l) => {
             const isActive =
               pathname === l.href ||
-              (l.href !== "/" && pathname?.startsWith(l.href));
+              (l.href !== "/" && pathname?.startsWith(l.href))
             return (
               <Link
                 key={l.label}
@@ -94,7 +100,7 @@ export function Header() {
                   <span className="absolute inset-x-0 -bottom-[7px] h-0.5 rounded bg-brand" />
                 )}
               </Link>
-            );
+            )
           })}
         </nav>
 
@@ -125,8 +131,12 @@ export function Header() {
               <div className="absolute left-0 mt-2 w-80 rounded-2xl border border-line bg-white p-4 shadow-2xl z-50">
                 <div className="flex items-center justify-between border-b border-line pb-3">
                   <div>
-                    <h3 className="text-xs font-bold text-ink">Rental Location</h3>
-                    <p className="text-[11px] text-muted">Showing available fleet in {city}</p>
+                    <h3 className="text-xs font-bold text-ink">
+                      Rental Location
+                    </h3>
+                    <p className="text-[11px] text-muted">
+                      Showing available fleet in {city}
+                    </p>
                   </div>
                   <span className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-bold text-brand">
                     Active Hub
@@ -146,7 +156,11 @@ export function Header() {
                     ) : (
                       <Navigation className="size-4" />
                     )}
-                    <span>{isLocating ? "Detecting GPS / IP..." : "Detect Current Location"}</span>
+                    <span>
+                      {isLocating
+                        ? "Detecting GPS / IP..."
+                        : "Detect Current Location"}
+                    </span>
                   </button>
                 </div>
 
@@ -169,7 +183,7 @@ export function Header() {
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto pr-1">
                     {filteredCities.map((c) => {
-                      const isSelected = c.toLowerCase() === city.toLowerCase();
+                      const isSelected = c.toLowerCase() === city.toLowerCase()
                       return (
                         <button
                           key={c}
@@ -184,7 +198,7 @@ export function Header() {
                           <span className="truncate">{c}</span>
                           {isSelected && <Check className="size-3 shrink-0" />}
                         </button>
-                      );
+                      )
                     })}
                   </div>
                 </div>
@@ -202,15 +216,21 @@ export function Header() {
                 <div className="flex size-6 items-center justify-center rounded-full bg-brand text-xs font-bold text-white uppercase">
                   {user.name ? user.name[0] : "U"}
                 </div>
-                <span className="max-w-[100px] truncate">{user.name || user.email.split("@")[0]}</span>
+                <span className="max-w-[100px] truncate">
+                  {user.name || user.email.split("@")[0]}
+                </span>
                 <ChevronDown className="size-3.5 text-muted" aria-hidden />
               </button>
 
               {userDropdownOpen && (
                 <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-line bg-white p-3 shadow-xl z-50">
                   <div className="border-b border-line pb-3 pt-1 px-2">
-                    <p className="text-xs font-bold text-ink truncate">{user.name}</p>
-                    <p className="text-[11px] text-muted truncate">{user.email}</p>
+                    <p className="text-xs font-bold text-ink truncate">
+                      {user.name}
+                    </p>
+                    <p className="text-[11px] text-muted truncate">
+                      {user.email}
+                    </p>
                     <div className="mt-2 flex items-center gap-1.5 text-[10px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full w-fit">
                       <CheckCircle2 className="size-3" />
                       RYPP Verified Rider
@@ -220,8 +240,8 @@ export function Header() {
                     <button
                       type="button"
                       onClick={() => {
-                        logout();
-                        setUserDropdownOpen(false);
+                        logout()
+                        setUserDropdownOpen(false)
                       }}
                       className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50"
                     >
@@ -262,12 +282,16 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-white px-5 pb-4 pt-2 lg:hidden">
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="border-t border-line bg-white px-5 pb-4 pt-2 lg:hidden"
+        >
           <ul className="flex flex-col">
             {navLinks.map((l) => {
               const isActive =
                 pathname === l.href ||
-                (l.href !== "/" && pathname?.startsWith(l.href));
+                (l.href !== "/" && pathname?.startsWith(l.href))
               return (
                 <li key={l.label}>
                   <Link
@@ -280,7 +304,7 @@ export function Header() {
                     {l.label}
                   </Link>
                 </li>
-              );
+              )
             })}
           </ul>
           {/* location + sign in are hidden in the bar below md, so surface them here */}
@@ -304,8 +328,8 @@ export function Header() {
                   <button
                     type="button"
                     onClick={async () => {
-                      await handleAutoDetect();
-                      setOpen(false);
+                      await handleAutoDetect()
+                      setOpen(false)
                     }}
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand/10 border border-brand/20 px-3 py-2 text-xs font-bold text-brand"
                   >
@@ -318,8 +342,8 @@ export function Header() {
                         key={c}
                         type="button"
                         onClick={() => {
-                          handleSelectCity(c);
-                          setOpen(false);
+                          handleSelectCity(c)
+                          setOpen(false)
                         }}
                         className={`rounded-lg px-2 py-1.5 text-xs text-left ${
                           c.toLowerCase() === city.toLowerCase()
@@ -338,8 +362,8 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => {
-                  logout();
-                  setOpen(false);
+                  logout()
+                  setOpen(false)
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-[13px] font-semibold text-red-600 transition hover:bg-red-100"
               >
@@ -350,8 +374,8 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => {
-                  openAuthModal("login");
-                  setOpen(false);
+                  openAuthModal("login")
+                  setOpen(false)
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-line px-3 py-2.5 text-[13px] font-semibold text-ink transition hover:border-brand/40 hover:bg-line/30"
               >
@@ -371,5 +395,5 @@ export function Header() {
         </nav>
       )}
     </header>
-  );
+  )
 }
